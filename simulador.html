@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Laboratorio de Evidencia — Simulador de Escenarios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #ffffff; --ink: #000000; --ink-soft: #333333; --ink-faint: #666666;
+    --blue: #1a365d; --blue-light: #ebf8ff; --gold: #b7791f; --line: #e2e8f0;
+    --red: #e53e3e; --yellow: #d69e2e; --green: #38a169;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Archivo", sans-serif; font-size: 16px; line-height: 1.55; }
+  .sheet { max-width: 1100px; margin: 0 auto; padding: 40px 28px; }
+  
+  /* Encabezado */
+  .header { border-bottom: 2px solid var(--blue); padding-bottom: 20px; margin-bottom: 30px; }
+  .kicker { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin: 0 0 8px; }
+  h1 { font-family: "Newsreader", serif; font-size: 2.4rem; line-height: 1.1; margin: 0; color: var(--blue); }
+  .desc { font-size: 1rem; color: var(--ink-soft); margin-top: 12px; max-width: 800px; }
+
+  /* Layout del Dashboard */
+  .dashboard { display: grid; grid-template-columns: 300px 1fr 350px; gap: 30px; margin-bottom: 40px; }
+  
+  /* Panel de Controles (Izquierda) */
+  .panel { background: var(--blue-light); padding: 20px; border-radius: 8px; border: 1px solid #bee3f8; }
+  .panel h3 { font-size: 1rem; margin-top: 0; color: var(--blue); border-bottom: 1px solid #bee3f8; padding-bottom: 10px; }
+  .control-group { margin-bottom: 20px; }
+  .control-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 8px; color: var(--blue); }
+  .radio-option { display: block; font-size: 0.9rem; margin-bottom: 6px; cursor: pointer; }
+  .radio-option input { margin-right: 8px; }
+
+  /* Métrica Central */
+  .metric-card { background: #fff; border: 2px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+  .metric-label { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-faint); margin-bottom: 10px; }
+  .metric-value { font-family: "Newsreader", serif; font-size: 4rem; font-weight: 700; color: var(--blue); line-height: 1; }
+  .metric-unit { font-size: 1.2rem; color: var(--ink-faint); margin-top: 5px; }
+
+  /* Panel de Límites (Derecha) */
+  .limits-panel { background: #fff; border: 2px dashed var(--gold); padding: 20px; border-radius: 8px; }
+  .limits-panel h3 { margin-top: 0; font-size: 1rem; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+  .status-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 15px; }
+  .status-red { background: #fed7d7; color: var(--red); }
+  .status-yellow { background: #fefcbf; color: var(--yellow); }
+  .status-green { background: #c6f6d5; color: var(--green); }
+  .limit-text { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 15px; }
+  .limit-text strong { color: var(--ink); }
+
+  /* Fichas Metodológicas (Abajo) */
+  .methodology { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .method-card { font-size: 0.85rem; color: var(--ink-soft); }
+  .method-card h4 { font-family: "Newsreader", serif; font-size: 1.1rem; color: var(--blue); margin: 0 0 8px; }
+  .method-card p { margin: 0; }
+
+  /* Interconexión */
+  .interlink { background: #fffaf0; border-left: 4px solid var(--gold); padding: 15px 20px; margin-top: 30px; font-size: 0.9rem; }
+  .interlink a { color: var(--gold); font-weight: 700; text-decoration: none; }
+  .interlink a:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .dashboard { grid-template-columns: 1fr; }
+    .methodology { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <div class="header">
+    <p class="kicker">Laboratorio de Evidencia · Pieza 1</p>
+    <h1>Simulador de Escenarios</h1>
+    <p class="desc">Explora cómo cambia una métrica y sus límites bajo supuestos explícitos. <strong>Dataset sintético:</strong> Salarios mensuales en el sector tecnológico (Ciudad de Nova, 2023). <a href="#" style="color:var(--blue);">Descargar CSV (15 registros)</a>.</p>
+  </div>
+
+  <div class="dashboard">
+    
+    <!-- CONTROLES -->
+    <div class="panel">
+      <h3>Parámetros de Exploración</h3>
+      
+      <div class="control-group">
+        <label>1. Población (Filtro)</label>
+        <label class="radio-option"><input type="radio" name="role" value="all" checked> Todos los roles (N=15)</label>
+        <label class="radio-option"><input type="radio" name="role" value="junior"> Solo Juniors (N=5)</label>
+        <label class="radio-option"><input type="radio" name="role" value="senior"> Solo Seniors (N=5)</label>
+      </div>
+
+      <div class="control-group">
+        <label>2. Estadístico (Métrica)</label>
+        <label class="radio-option"><input type="radio" name="stat" value="mean" checked> Media (Promedio)</label>
+        <label class="radio-option"><input type="radio" name="stat" value="median"> Mediana (Valor central)</label>
+      </div>
+
+      <div class="control-group">
+        <label>3. Ajuste Económico</label>
+        <label class="radio-option"><input type="radio" name="adjust" value="nominal" checked> Nominal (En papel)</label>
+        <label class="radio-option"><input type="radio" name="adjust" value="real"> Real (Ajustado a inflación 4%)</label>
+      </div>
+    </div>
+
+    <!-- MÉTRICA -->
+    <div class="metric-card">
+      <span class="metric-label" id="metric-name">Salario Promedio (Media)</span>
+      <span class="metric-value" id="metric-value">$2,900</span>
+      <span class="metric-unit" id="metric-unit">USD / mes (Nominal)</span>
+    </div>
+
+    <!-- LÍMITES -->
+    <div class="limits-panel">
+      <h3>Panel de Límites Metodológicos</h3>
+      <div id="status-badge" class="status-badge status-yellow">Requiere Cautela</div>
+      <p class="limit-text" id="limit-text">
+        <strong>Lo que este dato permite decir:</strong> El ingreso promedio de la muestra seleccionada es de $2,900.<br><br>
+        <strong>Lo que este dato NO permite concluir:</strong> No representa el salario típico de la mayoría, ya que la media es sensible a los valores atípicos (sueldos muy altos).
+      </p>
+    </div>
+  </div>
+
+  <!-- METODOLOGÍA -->
+  <div class="methodology">
+    <div class="method-card">
+      <h4>¿Por qué la Media vs. Mediana?</h4>
+      <p>La media suma todo y divide. Si hay un sueldo de $10,000, jala el promedio hacia arriba. La mediana ordena los datos y toma el del centro, resistiendo mejor a los valores extremos.</p>
+    </div>
+    <div class="method-card">
+      <h4>¿Qué es el Ajuste Real?</h4>
+      <p>El salario nominal es el dinero en el banco. El real descuenta el 4% de inflación (poder de compra). Un sueldo nominal alto puede ser peor en términos reales si los precios subieron más.</p>
+    </div>
+    <div class="method-card">
+      <h4>Transparencia del Dataset</h4>
+      <p>Este simulador no adivina tu futuro. Usa un conjunto de datos sintético publicado para que cualquier persona pueda replicar los cálculos en Excel o Python y verificar los resultados.</p>
+    </div>
+  </div>
+
+  <!-- INTERCONEXIÓN -->
+  <div class="interlink">
+    ¿Quieres aprender a diseccionar la fuente de estos datos y evaluar si son confiables? <a href="#pieza-2">Visita la Matriz de Evidencia (Pieza 2) →</a>
+  </div>
+
+</main>
+
+<script>
+  // Dataset Sintético
+  const dataset = [
+    { role: 'junior', salary: 1000 },
+    { role: 'junior', salary: 1100 },
+    { role: 'junior', salary: 1200 },
+    { role: 'junior', salary: 1250 },
+    { role: 'junior', salary: 1300 },
+    { role: 'mid',    salary: 2000 },
+    { role: 'mid',    salary: 2100 },
+    { role: 'mid',    salary: 2200 },
+    { role: 'mid',    salary: 2300 },
+    { role: 'mid',    salary: 2500 },
+    { role: 'senior', salary: 4000 },
+    { role: 'senior', salary: 4500 },
+    { role: 'senior', salary: 5000 },
+    { role: 'senior', salary: 8000 }, // Outlier
+    { role: 'senior', salary: 10000 } // Outlier
+  ];
+
+  // Elementos del DOM
+  const els = {
+    role: document.getElementsByName('role'),
+    stat: document.getElementsByName('stat'),
+    adjust: document.getElementsByName('adjust'),
+    metricName: document.getElementById('metric-name'),
+    metricValue: document.getElementById('metric-value'),
+    metricUnit: document.getElementById('metric-unit'),
+    badge: document.getElementById('status-badge'),
+    text: document.getElementById('limit-text')
+  };
+
+  // Lógica de cálculo
+  function calculate() {
+    // 1. Obtener selecciones
+    const selectedRole = document.querySelector('input[name="role"]:checked').value;
+    const selectedStat = document.querySelector('input[name="stat"]:checked').value;
+    const selectedAdjust = document.querySelector('input[name="adjust"]:checked').value;
+
+    // 2. Filtrar datos
+    let filteredData = selectedRole === 'all' ? dataset : dataset.filter(d => d.role === selectedRole);
+    let values = filteredData.map(d => d.salary);
+
+    // 3. Calcular estadístico
+    let result = 0;
+    if (selectedStat === 'mean') {
+      result = values.reduce((a, b) => a + b, 0) / values.length;
+    } else {
+      // Mediana
+      values.sort((a, b) => a - b);
+      const mid = Math.floor(values.length / 2);
+      result = values.length % 2 !== 0 ? values[mid] : (values[mid - 1] + values[mid]) / 2;
+    }
+
+    // 4. Ajuste por inflación (si aplica)
+    if (selectedAdjust === 'real') {
+      result = result / 1.04; // Ajuste del 4%
+    }
+
+    // 5. Actualizar UI (Métrica)
+    els.metricValue.textContent = '$' + Math.round(result).toLocaleString('en-US');
+    els.metricName.textContent = `Salario ${selectedStat === 'mean' ? 'Promedio' : 'Mediano'} (${selectedRole === 'all' ? 'Todos' : selectedRole})`;
+    els.metricUnit.textContent = `USD / mes (${selectedAdjust === 'nominal' ? 'Nominal' : 'Real, ajustado a inflación'})`;
+
+    // 6. Actualizar UI (Límites y Estado de Evidencia)
+    updateLimits(selectedRole, selectedStat, selectedAdjust);
+  }
+
+  function updateLimits(role, stat, adjust) {
+    let statusClass = 'status-yellow';
+    let statusText = 'Requiere Cautela';
+    let limitHtml = '';
+
+    // Lógica del estado de la evidencia basada en la combinación
+    if (stat === 'mean' && role === 'all') {
+      statusClass = 'status-yellow';
+      statusText = 'Requiere Cautela';
+      limitHtml = `<strong>Lo que permite decir:</strong> La suma total de los salarios dividida entre la muestra (N=15) es de aproximadamente este valor.<br><br>
+                   <strong>Lo que NO permite concluir:</strong> No representa el sueldo "típico". La media está siendo traccionada hacia arriba por los dos salarios Senior más altos (8k y 10k).`;
+    } else if (stat === 'median' && role === 'all') {
+      statusClass = 'status-green';
+      statusText = 'Evaluación Posible';
+      limitHtml = `<strong>Lo que permite decir:</strong> El 50% de la muestra gana menos de este valor y el 50% gana más. Es una representación más robusta del "centro" del mercado.<br><br>
+                   <strong>Lo que NO permite concluir:</strong> No refleja el techo salarial. Ignora intencionalmente los extremos (los sueldos más altos y más bajos).`;
+    } else if (role === 'senior') {
+      statusClass = 'status-yellow';
+      statusText = 'Requiere Cautela';
+      limitHtml = `<strong>Lo que permite decir:</strong> Este es el valor ${stat} para los 5 perfiles Senior.<br><br>
+                   <strong>Lo que NO permite concluir:</strong> Con solo 5 datos, la muestra es demasiado pequeña para generalizar hacia todo el mercado senior. Un solo dato atípico altera drásticamente el resultado.`;
+    } else if (role === 'junior') {
+      statusClass = 'status-green';
+      statusText = 'Evaluación Posible';
+      limitHtml = `<strong>Lo que permite decir:</strong> La dispersión salarial en este subgrupo es baja, por lo que ${stat} es un buen indicador del rango de entrada.<br><br>
+                   <strong>Lo que NO permite concluir:</strong> No dice nada sobre las oportunidades de crecimiento o los beneficios no salariales (bonos, acciones) que suelen venir después.`;
+    }
+
+    if (adjust === 'real') {
+      limitHtml += `<br><br><strong>Nota sobre el ajuste:</strong> Al descontar la inflación (4%), el poder de compra real es menor. Este es un supuesto económico explícito, no un hecho universal.`;
+    }
+
+    // Aplicar al DOM
+    els.badge.className = `status-badge ${statusClass}`;
+    els.badge.textContent = statusText;
+    els.text.innerHTML = limitHtml;
+  }
+
+  // Escuchar cambios en los radios
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radio.addEventListener('change', calculate);
+  });
+
+  // Inicializar
+  calculate();
+</script>
+</body>
+</html>

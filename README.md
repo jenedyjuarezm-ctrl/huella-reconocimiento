@@ -1,29 +1,24 @@
 # El Margen de lo Posible
 
-Producto comunicativo transmedia sobre incertidumbre estadística, contexto metodológico y límites de interpretación.
+Producto comunicativo transmedia independiente con tres piezas distintas:
 
-## Ecosistema
+1. **Herramienta web:** `laboratorio.html` — exploración interactiva de la media y la mediana.
+2. **Infografía:** `guía.html` + `assets/img/arbol-contexto.svg` — pieza visual autónoma, imprimible y escalable.
+3. **Dossier interactivo:** `archivo.html` — caso educativo descargable y revisable.
 
-1. [Simulador de supuestos](simulador.html): demuestra con datos sintéticos cómo cambian media, mediana y ajuste económico.
-2. [Árbol de la Duda Razonable](matriz.html): ofrece un protocolo autónomo para auditar una afirmación.
-3. [Archivo Clínico](archivo.html): permite practicar con casos breves y criterios visibles.
+`index.html` es únicamente el mapa de entrada. Las piezas no repiten el mismo formato ni el mismo trabajo. Cada una enlaza explícitamente con las siguientes.
 
-Las tres piezas comparten un único mensaje: **antes de confiar en una conclusión, revisa qué mide, de dónde salen los datos, qué supuestos usa y qué información falta**.
-
-## Alcance y seguridad metodológica
-
-- Los datos incluidos son inventados y didácticos.
-- No representan a INEGI, ENOE, México ni a ningún mercado laboral real.
-- Ninguna pieza atribuye intención a personas, medios o instituciones.
-- Las cifras oficiales no deben añadirse hasta contar con una extracción reproducible y documentada.
-- El ajuste real del 4% es un supuesto de demostración, no una tasa oficial.
-
-## Ejecución local
+## Reproducir
 
 ```bash
 python3 -m http.server 4173
 ```
 
-Después, abre `http://localhost:4173/`.
+Abrir `http://localhost:4173/`.
 
-No requiere dependencias ni servidor de producción. GitHub Pages puede publicar la rama `main` desde la raíz.
+## Verificación metodológica
+
+- Los datos son sintéticos.
+- No representan INEGI, ENOE ni ningún mercado laboral.
+- No calculan errores muestrales ni detectan intenciones.
+- No se almacenan respuestas ni datos personales.

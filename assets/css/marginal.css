@@ -66,3 +66,72 @@
   .evidence-panel, .evidence-status-line strong { transition: none; }
   .evidence-panel.is-updating { animation: none; }
 }
+
+/* ---------- Interrogatorio metodológico ---------- */
+:root {
+  --terminal-bg: #050505;
+  --terminal-green: #00ff41;
+  --terminal-amber: #ffb000;
+  --terminal-red: #ff3333;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, .1) 50%);
+  background-size: 100% 4px;
+}
+.method-challenge {
+  position: relative;
+  margin-block: 2rem;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  border: 1px solid var(--terminal-green);
+  background: #050505;
+  color: var(--terminal-green);
+  font-family: var(--font-mono);
+}
+.method-challenge h2 { color: var(--terminal-green); }
+.method-challenge h3 { line-height: 1.5; }
+.challenge-progress {
+  color: var(--terminal-amber);
+  font-weight: 700;
+}
+.challenge-options {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-top: 1.25rem;
+}
+.btn-hack {
+  padding: .75rem 1rem;
+  border: 1px solid var(--terminal-green);
+  background: transparent;
+  color: var(--terminal-green);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.btn-hack:hover, .btn-hack:focus-visible {
+  background: var(--terminal-green);
+  color: var(--terminal-bg);
+  box-shadow: 0 0 12px rgba(0, 255, 65, .35);
+}
+.btn-hack:focus-visible, .method-challenge a:focus-visible {
+  outline: 2px solid var(--terminal-amber);
+  outline-offset: 3px;
+}
+.challenge-feedback {
+  min-height: 1.5em;
+  margin-top: 1.25rem;
+  font-weight: 700;
+}
+.challenge-feedback.is-error { color: var(--terminal-red); }
+.challenge-feedback.is-success { color: var(--terminal-green); }
+.method-challenge .button { display: inline-block; margin-top: .5rem; }
+.method-challenge [hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-hack { transition: none; }
+}

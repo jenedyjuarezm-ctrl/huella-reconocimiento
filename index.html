@@ -7,6 +7,45 @@
   <meta name="description" content="Un universo transmedia para explorar qué dice y qué no dice una cifra pública sobre Internet en Cuba.">
   <title>El Margen de lo Posible</title>
   <link rel="stylesheet" href="assets/css/marginal.css">
+  <style>
+    .plataformas-nav {
+      position: fixed;
+      z-index: 10;
+      right: 1rem;
+      bottom: 1rem;
+      left: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      padding: 0.75rem;
+      border: 1px solid var(--terminal-green, #78ffb7);
+      background: rgba(8, 17, 30, 0.96);
+      box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.45);
+    }
+
+    .plataformas-nav .btn-hack {
+      text-decoration: none;
+    }
+
+    @media (max-width: 600px) {
+      .plataformas-nav {
+        right: 0.5rem;
+        bottom: 0.5rem;
+        left: 0.5rem;
+        gap: 0.5rem;
+      }
+
+      .plataformas-nav .btn-hack {
+        flex: 1 1 40%;
+        text-align: center;
+      }
+
+      body.portal {
+        padding-bottom: 8rem;
+      }
+    }
+  </style>
 </head>
 <body class="portal">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -24,13 +63,13 @@
 
     <section class="ecosystem" aria-labelledby="mapa-piezas">
       <h2 id="mapa-piezas">Seis ventanas, una pregunta común</h2>
-      <article class="piece-card"><p class="piece-num">01 / EXPLORAR · LABORATORIO WEB</p><h3><a href="laboratorio.html">Revisar la cifra</a></h3><p>Cambia entre nivel y diferencia, consulta metadatos y descarga el CSV para seguir la pista de los valores.</p><a class="button" href="laboratorio.html">Abrir laboratorio →</a></article>
-      <article class="piece-card"><p class="piece-num">02 / DIFUNDIR · INFOGRAFÍA</p><h3><a href="guia.html">Preguntar con contexto</a></h3><p>Llévate cinco preguntas reutilizables en una pieza visual independiente e imprimible.</p><a class="button" href="guia.html">Abrir Árbol de la Duda →</a></article>
-      <article class="piece-card"><p class="piece-num">03 / PROFUNDIZAR · EXPEDIENTE</p><h3><a href="archivo.html">Analizar una afirmación</a></h3><p>Resuelve un caso y separa dato publicado, operación, interpretación, opinión y límite.</p><a class="button" href="archivo.html">Abrir expediente →</a></article>
-      <article class="piece-card"><p class="piece-num">04 / ESCUCHAR · MICROAUDIO</p><h3><a href="audio.html">Una cifra no cuenta todo</a></h3><p>Escucha una explicación breve o léela completa en su transcripción.</p><a class="button" href="audio.html">Abrir microaudio →</a></article>
-      <article class="piece-card"><p class="piece-num">05 / PARTICIPAR · TALLER</p><h3><a href="actividad.html">Poner a prueba una frase</a></h3><p>En grupo, clasifica afirmaciones, plantea una pregunta y comparte una conclusión prudente.</p><a class="button" href="actividad.html">Iniciar actividad →</a></article>
-      <article class="piece-card"><p class="piece-num">06 / COMPARTIR · SERIE SOCIAL</p><h3><a href="redes.html">Abrir una conversación</a></h3><p>Publicaciones autónomas listas para copiar, compartir y enlazar con otras piezas.</p><a class="button" href="redes.html">Ver publicaciones →</a></article>
-      <article class="piece-card"><p class="piece-num">LECTURA AMPLIADA · BITÁCORA</p><h3><a href="bitacora.html">Seguir la pista del contexto</a></h3><p>Una perspectiva editorial que conecta la cifra con las preguntas que el indicador deja abiertas.</p><a class="button" href="bitacora.html">Leer bitácora →</a></article>
+      <article class="piece-card"><p class="piece-num">01 / EXPLORAR · LABORATORIO WEB</p><h3><a href="laboratorio.html">Revisar la cifra</a></h3><p>Cambia entre nivel y diferencia, consulta metadatos y descarga el CSV para seguir la pista de los valores.</p><a class="button" href="laboratorio.html">Abrir laboratorio 🧪</a></article>
+      <article class="piece-card"><p class="piece-num">02 / DIFUNDIR · INFOGRAFÍA</p><h3><a href="guia.html">Preguntar con contexto</a></h3><p>Llévate cinco preguntas reutilizables en una pieza visual independiente e imprimible.</p><a class="button" href="guia.html">Abrir Árbol de la Duda 🔎</a></article>
+      <article class="piece-card"><p class="piece-num">03 / PROFUNDIZAR · EXPEDIENTE</p><h3><a href="archivo.html">Analizar una afirmación</a></h3><p>Resuelve un caso y separa dato publicado, operación, interpretación, opinión y límite.</p><a class="button" href="archivo.html">Abrir expediente 📂</a></article>
+      <article class="piece-card"><p class="piece-num">04 / ESCUCHAR · MICROAUDIO</p><h3><a href="audio.html">Una cifra no cuenta todo</a></h3><p>Escucha una explicación breve o léela completa en su transcripción.</p><a class="button" href="audio.html">Abrir microaudio 🎧</a></article>
+      <article class="piece-card"><p class="piece-num">05 / PARTICIPAR · TALLER</p><h3><a href="actividad.html">Poner a prueba una frase</a></h3><p>En grupo, clasifica afirmaciones, plantea una pregunta y comparte una conclusión prudente.</p><a class="button" href="actividad.html">Iniciar actividad ✍️</a></article>
+      <article class="piece-card"><p class="piece-num">06 / COMPARTIR · SERIE SOCIAL</p><h3><a href="redes.html">Abrir una conversación</a></h3><p>Publicaciones autónomas listas para copiar, compartir y enlazar con otras piezas.</p><a class="button" href="redes.html">Ver publicaciones ↗</a></article>
+      <article class="piece-card"><p class="piece-num">LECTURA AMPLIADA · BITÁCORA</p><h3><a href="bitacora.html">Seguir la pista del contexto</a></h3><p>Una perspectiva editorial que conecta la cifra con las preguntas que el indicador deja abiertas.</p><a class="button" href="bitacora.html">Leer bitácora ✎</a></article>
     </section>
 
     <section class="guide-text transmedia-map" aria-labelledby="principios">
@@ -52,6 +91,14 @@
       <p>Ambos valores deben verificarse directamente contra la API oficial antes de presentarse como confirmados. <a href="FUENTES.md">Consultar el registro de fuentes</a>.</p>
     </section>
   </main>
+
+  <nav class="plataformas-nav" aria-label="Navegación a piezas y plataformas">
+    <a href="laboratorio.html" class="btn-hack">🧪 Ir al Laboratorio Web</a>
+    <a href="https://twitter.com/tu_cuenta/status/123456789" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #1DA1F2; color: #1DA1F2;">🐦 Leer el Hilo en X</a>
+    <a href="https://open.spotify.com/episode/tu_id_de_audio" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #1DB954; color: #1DB954;">🎧 Escuchar el Microaudio</a>
+    <a href="https://notion.so/tu_documento_publico" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #ffb000; color: #ffb000;">📂 Abrir Expediente Clínico (PDF)</a>
+  </nav>
+
   <footer><span>EL MARGEN DE LO POSIBLE</span><span>Dato · cálculo · interpretación · límite</span></footer>
 </body>
 </html>

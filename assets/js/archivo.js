@@ -1,1 +1,27 @@
-const options=[...document.querySelectorAll('.option')],reveal=document.getElementById('reveal'),feedback=document.getElementById('caseFeedback');options.forEach(o=>o.addEventListener('click',()=>{options.forEach(x=>x.classList.remove('selected'));o.classList.add('selected');reveal.disabled=false;feedback.textContent=o.dataset.answer==='b'?'Selección consistente con el límite del caso.': 'Esta lectura excede lo que permite sostener el conjunto sintético.'}));reveal.addEventListener('click',()=>{document.getElementById('analysis').hidden=false;reveal.textContent='NOTA ABIERTA';reveal.disabled=true});
+const form = document.querySelector("#case-form");
+const feedback = document.querySelector("#case-feedback");
+const note = document.querySelector("#case-note");
+
+form?.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const answer = new FormData(form).get("answer");
+
+  if (!answer) {
+    feedback.textContent =
+      "Selecciona una afirmación antes de abrir la explicación.";
+    return;
+  }
+
+  note.hidden = false;
+
+  if (answer === "accurate") {
+    feedback.textContent =
+      "Esta opción mantiene el alcance del indicador.";
+  } else {
+    feedback.textContent =
+      "Esta opción atribuye al indicador algo que no mide.";
+  }
+
+  note.scrollIntoView({ behavior: "smooth", block: "start" });
+});

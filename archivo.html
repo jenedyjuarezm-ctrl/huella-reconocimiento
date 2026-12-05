@@ -1,1 +1,119 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=archivo.html"><title>Pieza 3</title></head><body><a href="archivo.html">Abrir pieza 3</a></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <title>Expediente de lectura — El Margen de lo Posible</title>
+  <link rel="stylesheet" href="assets/css/marginal.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Ir a la portada">
+      <b>M.</b>
+      <span>EL MARGEN<br><small>DE LO POSIBLE</small></span>
+    </a>
+    <nav aria-label="Piezas del proyecto">
+      <a href="index.html">Portada</a>
+      <a href="laboratorio.html">Laboratorio</a>
+      <a href="guia.html">Guía</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="guide-shell">
+    <p class="kicker">PIEZA 03 / DOSSIER</p>
+    <h1>Expediente de lectura</h1>
+
+    <article class="claim">
+      <p class="piece-num">AFIRMACIÓN DE EJEMPLO</p>
+      <blockquote>
+        “En 2024, 70,0 % de la población de Cuba usó Internet.”
+      </blockquote>
+    </article>
+
+    <section class="context" aria-labelledby="decision-title">
+      <h2 id="decision-title">¿Qué conclusión está mejor respaldada?</h2>
+
+      <form id="case-form">
+        <fieldset>
+          <legend>Selecciona una opción antes de abrir la explicación</legend>
+
+          <label>
+            <input type="radio" name="answer" value="quality">
+            La conexión de Internet en Cuba era buena y rápida.
+          </label>
+
+          <label>
+            <input type="radio" name="answer" value="cause">
+            Una política produjo el aumento entre 2023 y 2024.
+          </label>
+
+          <label>
+            <input type="radio" name="answer" value="accurate">
+            La instantánea de trabajo informa un valor agregado de uso de Internet
+            para Cuba en 2024, sin medir calidad ni velocidad.
+          </label>
+
+          <button class="button" type="submit">Mostrar explicación</button>
+        </fieldset>
+      </form>
+
+      <p id="case-feedback" role="status" aria-live="polite"></p>
+
+      <section id="case-note" class="analysis" aria-labelledby="note-title" hidden>
+        <h2 id="note-title">Nota metodológica</h2>
+
+        <h3>Dato observado</h3>
+        <p>
+          La instantánea de trabajo registra 69,2 % en 2023 y 70,0 % en 2024.
+          Antes de publicarse como confirmado, ambos valores deben verificarse
+          contra la fuente oficial.
+        </p>
+
+        <h3>Cálculo</h3>
+        <p>70,0 − 69,2 = +0,8 puntos porcentuales.</p>
+
+        <h3>Interpretación</h3>
+        <p>
+          Esa operación describe una diferencia numérica. No demuestra una
+          tendencia larga, no identifica una causa y no permite hablar de calidad,
+          velocidad, precio o uso diario.
+        </p>
+
+        <h3>Opinión editorial</h3>
+        <p>
+          Comunicar unidad, territorio y periodo reduce interpretaciones indebidas.
+        </p>
+
+        <h3>Límite</h3>
+        <p>
+          La serie es agregada, no ofrece registros individuales y puede ser revisada
+          por el publicador. Dos años no son suficientes para estimar una tendencia
+          ni calcular incertidumbre con este proyecto.
+        </p>
+
+        <p>
+          El resultado correcto no es un certificado de verdad:
+          solo representa una conclusión compatible con el alcance del indicador.
+        </p>
+      </section>
+    </section>
+
+    <nav class="actions" aria-label="Recorrido posterior">
+      <a class="button" href="laboratorio.html">Volver al laboratorio</a>
+      <a class="button" href="guia.html">Revisar la guía</a>
+      <a class="button" href="data/indicador-internet-cuba.csv" download>
+        Descargar CSV
+      </a>
+    </nav>
+  </main>
+
+  <footer>
+    <a href="index.html">Volver a la portada</a>
+  </footer>
+
+  <script src="assets/js/archivo.js" defer></script>
+</body>
+</html>

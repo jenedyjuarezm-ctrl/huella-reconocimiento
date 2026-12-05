@@ -1,26 +1,13 @@
-# Metodología del simulador
+# Registro metodológico del proyecto
 
-## Propósito
+## Indicador y valores
 
-Demostrar que el método y el contexto afectan una descripción estadística. No determina si una afirmación externa es verdadera o falsa.
+El proyecto presenta el indicador del Banco Mundial / World Development Indicators `IT.NET.USER.ZS`, *Individuals using the Internet (% of population)*, para Cuba. Los valores incluidos (69,2 % en 2023 y 70,0 % en 2024) son una instantánea de trabajo y deben verificarse contra la fuente vigente antes de comunicarse como confirmados. Consulta el registro detallado en [`FUENTES.md`](FUENTES.md).
 
-## Datos
+## Cálculo
 
-Los 15 registros son sintéticos y no deben interpretarse como observaciones reales.
+La diferencia entre los valores de trabajo es `70,0 − 69,2 = +0,8 puntos porcentuales`. No es un crecimiento de +0,8 %. Dos años no bastan para estimar una tendencia ni demostrar una causa.
 
-## Cálculos
+## Alcance y límites
 
-- Media: suma de valores seleccionados dividida entre el número de registros.
-- Mediana: valor central del conjunto ordenado; con número par se promedia entre los dos centrales.
-- Ajuste didáctico: divide el resultado entre `1.04`. Se presenta únicamente como ejemplo de cómo un supuesto cambia una cifra.
-
-## Interpretación
-
-La interfaz distingue lo que permite describir de lo que no permite concluir. No calcula un margen de error ni generaliza a una población.
-
-## Límites
-
-- No representa datos oficiales.
-- Los nombres de grupo no provienen de una clasificación oficial.
-- No hay ponderación, diseño muestral ni intervalos de confianza.
-- Los casos futuros deben guardar fuente, fecha, pregunta, método y limitaciones.
+El porcentaje agregado de población que usa Internet no mide la velocidad, calidad, asequibilidad o frecuencia diaria del uso, ni revela desigualdades internas. No permite atribuir causas o efectos a una política. Los datos pueden ser revisados por el publicador.

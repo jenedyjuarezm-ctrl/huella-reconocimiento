@@ -1,5 +1,41 @@
-const observations=[{g:'a',v:1000},{g:'a',v:1100},{g:'a',v:1200},{g:'a',v:1250},{g:'a',v:1300},{g:'b',v:2000},{g:'b',v:2100},{g:'b',v:2200},{g:'b',v:2300},{g:'b',v:2500},{g:'c',v:4000},{g:'c',v:4500},{g:'c',v:5000},{g:'c',v:8000},{g:'c',v:10000}];
-const $=id=>document.getElementById(id);const fmt=new Intl.NumberFormat('es-MX',{maximumFractionDigits:0});
-function median(v){const s=[...v].sort((a,b)=>a-b),m=Math.floor(s.length/2);return s.length%2?s[m):(s[m-1]+s[m])/2}
-function render(){const g=$('population').value,stat=document.querySelector('[name=stat]:checked').value,sub=g==='all'?observations:observations.filter(x=>x.g===g),v=sub.map(x=>x.v),mean=v.reduce((a,b)=>a+b,0)/v.length,med=median(v),res=stat==='mean'?mean:med;$('metricName').textContent=stat==='mean'?'Media aritmética':'Mediana';$('metricValue').textContent=fmt.format(res);$('n').textContent=`N = ${v.length}`;$('rangeLabel').textContent=`${fmt.format(Math.min(...v))}—${fmt.format(Math.max(...v))}`;$('passport').textContent=`PC–001–${stat==='mean'?'MEDIA':'MEDIAN'}–N${v.length}`;const bars=$('bars');bars.replaceChildren();sub.forEach(x=>{const b=document.createElement('i');b.className='bar';const max=Math.max(...v),min=Math.min(...v);b.style.height=`${15+(x.v-min)/(max-min||1)*82}%`;b.title=`${fmt.format(x.v)} unidades ficticias`;bars.append(b)});if(stat==='mean'){$('allowText').textContent=`La suma dividida entre ${v.length} observaciones seleccionadas es ${fmt.format(res)} unidades ficticias.`;$('limitText').textContent='No identifica al individuo típico ni generaliza a una población real. Puede cambiar ante valores extremos.'}else{$('allowText').textContent=`El centro de los ${v.length} valores seleccionados, al ordenarlos, es ${fmt.format(res)} unidades ficticias.`;$('limitText').textContent='No describe por sí sola la dispersión ni el techo. Con pocos datos no demuestra representatividad.'}}
-['population','stat'].forEach(id=>{const el=id==='population'?$(id):document.querySelector('[name=stat]');if(el)el.addEventListener('change',render)});document.querySelectorAll('[name=stat]').forEach(e=>e.addEventListener('change',render));render();$('copyPassport').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('passport').textContent);$('copyPassport').textContent='SELLO COPIADO'}catch{$('copyPassport').textContent='COPIA NO DISPONIBLE'}});
+const year = document.querySelector("#year");
+const modes = [...document.querySelectorAll('input[name="mode"]')];
+const resultLabel = document.querySelector("#result-label");
+const resultValue = document.querySelector("#result-value");
+const resultYear = document.querySelector("#result-year");
+
+// Valores de trabajo: verificar contra la API oficial antes de presentarlos como confirmados.
+const values = {
+  2023: 69.2,
+  2024: 70.0
+};
+
+const numberFormat = new Intl.NumberFormat("es-CU", {
+  minimumFractionDigits: 1,
+  maximumFractionDigits: 1
+});
+
+function formatPercent(value) {
+  return `${numberFormat.format(value)} %`;
+}
+
+function render() {
+  const selectedMode = document.querySelector('input[name="mode"]:checked')?.value;
+  const selectedYear = year.value;
+
+  if (selectedMode === "change") {
+    const change = values[2024] - values[2023];
+    resultLabel.textContent = "Cambio entre años";
+    resultValue.textContent = `+ ${numberFormat.format(change)} puntos porcentuales`;
+    resultYear.textContent = "2024 menos 2023";
+    return;
+  }
+
+  resultLabel.textContent = "Nivel publicado";
+  resultValue.textContent = formatPercent(values[selectedYear]);
+  resultYear.textContent = `${selectedYear} · instantánea de trabajo`;
+}
+
+year.addEventListener("change", render);
+modes.forEach(mode => mode.addEventListener("change", render));
+render();

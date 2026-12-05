@@ -1,8 +1,94 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pieza 02 · Guía Visual</title><link rel="stylesheet" href="assets/css/marginal.css"></head>
-<body class="guide-page"><header class="piece-nav"><a class="brand" href="index.html"><b>M.</b><span>EL MARGEN</span></a><nav><a href="laboratorio.html">01 LABORATORIO</a><a href="guia.html" aria-current="page">02 GUÍA</a><a href="archivo.html">03 ARCHIVO</a></nav></header>
-<main class="guide-shell"><p class="kicker">PIEZA 02 / INFOGRAFÍA VECTORIAL E IMPRIMIBLE</p><header class="guide-title"><h1>El Árbol de la<br><em>Duda Razonable.</em></h1><p>Una guía autónoma. Puedes llevarla a una reunión, pegarla en el aula o abrirla desde el dispositivo móvil.</p></header>
-<figure class="poster"><img src="assets/img/arbol-contexto.svg" alt="Guía visual: qué mide, de dónde viene, a quién incluye, qué supuestos usa y qué falta para concluir"><figcaption><span>FIELD GUIDE / CONTEXT CHECK</span><span>VECTORIAL · ESCALABLE · 5 PREGUNTAS</span></figcaption></figure>
-<div class="guide-actions"><a href="assets/img/arbol-contexto.svg" download="arbol-de-la-duda.svg">DESCARGAR SVG ↓</a><button type="button" onclick="window.print()">VERSIÓN PARA IMPRIMIR</button><a href="laboratorio.html">VOLVER A EXPLORAR ↗</a></div>
-<aside class="print-note"><b>¿QUÉ SIGNIFICAN LAS SALIDAS?</b><p>“Falta información” no es un veredicto de falsedad. “Requiere cautela” describe una evidencia incompleta. Ninguna etiqueta prueba intención.</p></aside><a class="next-piece" href="archivo.html"><span>02 → 03</span><p>Ya tienes el método. Llévalo a un expediente concreto.</p><b>ABRIR EL DOSSIER ↗</b></a></main></body></html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08111e">
+  <title>Árbol de la Duda — El Margen de lo Posible</title>
+  <link rel="stylesheet" href="assets/css/marginal.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Ir a la portada">
+      <b>M.</b>
+      <span>EL MARGEN<br><small>DE LO POSIBLE</small></span>
+    </a>
+    <nav aria-label="Piezas del proyecto">
+      <a href="index.html">Portada</a>
+      <a href="laboratorio.html">Laboratorio</a>
+      <a href="archivo.html">Expediente</a>
+    </nav>
+  </header>
+
+  <main id="contenido" class="guide-shell">
+    <p class="kicker">PIEZA 02 / INFOGRAFÍA</p>
+    <h1>El Árbol de la Duda</h1>
+    <p class="lede">Cinco preguntas antes de interpretar una cifra.</p>
+
+    <figure class="poster">
+      <img
+        src="assets/img/arbol-contexto.svg"
+        alt="Árbol de la Duda con cinco preguntas: qué mide, de dónde procede, a quién incluye, qué supuestos requiere y qué información falta"
+      >
+      <figcaption>
+        Guía portable para revisar datos públicos sin clasificar
+        afirmaciones como verdaderas o falsas.
+      </figcaption>
+    </figure>
+
+    <section class="guide-text" aria-labelledby="preguntas">
+      <h2 id="preguntas">Las cinco preguntas</h2>
+      <ol>
+        <li>
+          <strong>¿Qué mide exactamente?</strong>
+          Revisa nombre, definición, unidad y periodo.
+        </li>
+        <li>
+          <strong>¿De dónde procede?</strong>
+          Identifica publicador, fuente original, URL y archivo consultado.
+        </li>
+        <li>
+          <strong>¿A quién incluye?</strong>
+          Comprueba territorio, población, cobertura y exclusiones.
+        </li>
+        <li>
+          <strong>¿Qué supuestos requiere?</strong>
+          Separa dato observado, ajuste, cálculo e interpretación.
+        </li>
+        <li>
+          <strong>¿Qué información falta?</strong>
+          Pregunta qué necesitarías para sostener una conclusión más amplia.
+        </li>
+      </ol>
+    </section>
+
+    <section class="actions" aria-label="Acciones de la infografía">
+      <a
+        class="button"
+        href="assets/img/arbol-contexto.svg"
+        download="arbol-de-la-duda.svg"
+      >
+        Descargar SVG
+      </a>
+      <button class="button" type="button" onclick="window.print()">
+        Imprimir o guardar como PDF
+      </button>
+    </section>
+
+    <p class="source">
+      Ejemplo: Banco Mundial / World Development Indicators,
+      indicador IT.NET.USER.ZS, Cuba.
+      Fuente original indicada: Unión Internacional de Telecomunicaciones.
+      Los valores del proyecto son una instantánea de trabajo pendiente de verificación.
+    </p>
+  </main>
+
+  <footer>
+    <a href="laboratorio.html">Abrir laboratorio</a>
+    <a href="archivo.html">Abrir expediente</a>
+    <a href="index.html">Volver a la portada</a>
+  </footer>
+</body>
+</html>

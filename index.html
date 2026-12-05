@@ -166,6 +166,19 @@
                 setTimeout(typeWriter, 40);
             }
         }
+        function validarSello() {
+    const palabra = document.getElementById('input-palabra').value.toUpperCase();
+    const resultado = document.getElementById('resultado-sello');
+    
+    if (palabra === "SESGO") {
+        resultado.innerText = "> SELLO 3 OBTENIDO: Has cruzado de plataforma con éxito.";
+        resultado.style.color = "#00ff41";
+        localStorage.setItem('sello_audio', 'true');
+    } else {
+        resultado.innerText = "> ERROR. Palabra incorrecta. Vuelve a escuchar el audio.";
+        resultado.style.color = "#ff3333";
+    }
+        }
         setTimeout(typeWriter, 500);
     </script>
 </body>

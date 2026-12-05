@@ -1,23 +1,55 @@
 # El Margen de lo Posible
 
-Producto comunicativo transmedia para distinguir dato, cálculo, interpretación y límite al hablar del uso de Internet en Cuba.
+Producto comunicativo transmedia de ciencia de datos para aprender a interpretar cifras públicas sobre el uso de Internet en Cuba sin afirmar más de lo que mide el indicador.
 
-## Recorrido
+## Un universo, varias ventanas
 
-1. **Laboratorio** (`laboratorio.html`): compara la instantánea de trabajo por año y su diferencia en puntos porcentuales; ofrece el CSV y el enlace a la fuente.
-2. **Árbol de la Duda** (`guia.html`): infografía SVG con cinco preguntas para leer datos con contexto.
-3. **Expediente** (`archivo.html`): ejercicio interactivo que separa dato observado, cálculo, interpretación, opinión editorial y límite.
+La pregunta que atraviesa el proyecto es: **¿qué podemos afirmar —y qué queda fuera— cuando una cifra resume el uso de Internet?** Todas las piezas comparten el mismo universo factual, pero cada una aporta una experiencia distinta y puede consumirse de forma independiente:
 
-`index.html` es la portada del proyecto. `FUENTES.md` documenta el estado de verificación, las fuentes y los límites del indicador.
+1. **Laboratorio web:** explora los valores por año, compara la diferencia y descarga los datos.
+2. **Árbol de la Duda:** infografía SVG imprimible con cinco preguntas reutilizables.
+3. **Expediente Clínico:** caso interactivo que distingue dato, cálculo, interpretación, opinión y límite.
+4. **Microaudio:** explicación breve con transcripción y lectura por voz del navegador.
+5. **Experiencia de aula:** dinámica participativa para poner a prueba afirmaciones y proponer preguntas.
+6. **Serie social:** tarjetas textuales listas para compartir que invitan a continuar el recorrido.
+7. **Bitácora:** una lectura editorial ampliada que conecta las piezas sin repetirlas.
 
-## Estado de los datos
+La portada organiza el mapa, no es un paso obligatorio. El laboratorio profundiza en la evidencia; la infografía puede difundirse y extraerse como recurso independiente; la actividad invita a la participación. No hay finales bloqueados ni una secuencia obligatoria. Las piezas no inventan datos, testimonios ni extensiones paralelas de la realidad: la diversidad está en el formato, la perspectiva y la acción propuesta, no en alterar los hechos.
 
-Los valores 69,2 % (2023) y 70,0 % (2024) son una **instantánea de trabajo pendiente de verificación contra la API oficial**. No deben presentarse como confirmados sin comprobar la fuente vigente y registrar la fecha de consulta. La diferencia entre ambos valores es +0,8 puntos porcentuales, no +0,8 % de crecimiento.
+## Dato de trabajo
 
-## Reproducir localmente
+- Publicador: Banco Mundial, World Development Indicators.
+- Fuente original indicada: Unión Internacional de Telecomunicaciones.
+- Indicador: `IT.NET.USER.ZS`.
+- Territorio: Cuba.
+- 2023: 69,2 %; 2024: 70,0 %.
+- Diferencia aritmética: +0,8 puntos porcentuales.
+
+Las cifras se presentan como **instantánea de trabajo pendiente de verificación directa contra la API oficial**. No deben describirse como una tendencia, una causa o una medida de calidad, velocidad, precio, frecuencia o desigualdad de acceso.
+
+## Ejecutar
 
 ```bash
 python3 -m http.server 4173
 ```
 
 Abrir <http://localhost:4173/>.
+
+## Verificar
+
+```bash
+python3 scripts/reproducir.py
+python3 scripts/reproducir.py --verificar-fuente
+python3 -m unittest discover -s tests -v
+```
+
+La verificación externa no modifica el CSV ni reemplaza valores automáticamente.
+
+## Límites de producción
+
+- Los datos son agregados nacionales y pueden ser revisados por el publicador.
+- Dos observaciones no prueban una tendencia ni explican causalidad.
+- No se calcula incertidumbre y no se dispone de microdatos.
+- La lectura de voz depende del soporte de síntesis de voz del navegador; la transcripción es la alternativa accesible.
+- La actividad no transmite ni almacena respuestas.
+- El proyecto no declara conformidad WCAG ni validación con usuarios sin pruebas documentadas.

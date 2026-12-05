@@ -1,0 +1,20 @@
+{
+  "publisher": "Banco Mundial",
+  "product": "World Development Indicators",
+  "original_source": "International Telecommunication Union",
+  "indicator_id": "IT.NET.USER.ZS",
+  "indicator_name": "Individuals using the Internet (% of population)",
+  "country_code": "CUB",
+  "country": "Cuba",
+  "unit": "percent_of_population",
+  "period": [2023, 2024],
+  "api_url": "https://api.worldbank.org/v2/country/CUB/indicator/IT.NET.USER.ZS?date=2023:2024&format=json",
+  "snapshot_file": "data/indicador-internet-cuba.csv",
+  "snapshot_observed": true,
+  "values": {
+    "2023": 69.2,
+    "2024": 70.0
+  },
+  "calculated_change_percentage_points": 0.8,
+  "consultation_status": "snapshot_human_verified_required"
+}

@@ -1,12 +1,62 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pieza 01 · Laboratorio de Supuestos</title><link rel="stylesheet" href="assets/css/marginal.css"></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Laboratorio — El Margen de lo Posible</title>
+  <link rel="stylesheet" href="assets/css/marginal.css">
+</head>
 <body class="lab-page">
-<header class="piece-nav"><a class="brand" href="index.html"><b>M.</b><span>EL MARGEN</span></a><nav><a href="laboratorio.html" aria-current="page">01 LABORATORIO</a><a href="guia.html">02 GUÍA</a><a href="archivo.html">03 ARCHIVO</a></nav></header>
-<main class="lab-shell">
-<p class="kicker">PIEZA 01 / HERRAMIENTA WEB</p><div class="lab-title"><h1>Mueve el recorte.<br><em>Observa el margen.</em></h1><p>Ejercicio didáctico con datos inventados. No representa ninguna población ni atribuye intención a una fuente real.</p></div>
-<section class="console"><aside><p class="panel-tag">CONSOLA / 001</p><h2>Supuestos activos</h2><label>Población o recorte<select id="population"><option value="all">Todos los grupos · N=15</option><option value="alpha">Grupo A · N=5</option><option value="beta">Grupo B · N=5</option><option value="gamma">Grupo C · N=5</option></select></label><fieldset><legend>Resumen</legend><label><input type="radio" name="stat" value="mean" checked> Media aritmética</label><label><input type="radio" name="stat" value="median"> Mediana</label></fieldset><div class="scope"><span>i</span><p>Los datos son sintéticos. Los filtros solo muestran cálculos sobre las observaciones seleccionadas.</p></div></aside>
-<article class="result"><header><span>RESULTADO</span><b id="n">N = 15</b></header><p id="metricName">Media aritmética</p><strong id="metricValue">3 230</strong><small>UNIDADES FICTICIAS</small><div id="bars" class="bars" aria-label="Distribución sintética"></div><div class="range"><span>VALORES</span><b id="rangeLabel">1 000—10 000</b></div></article>
-<aside class="limits"><p class="panel-tag">LECTURA RESPONSABLE</p><h2 id="allowTitle">Permite describir</h2><p id="allowText"></p><hr><h3>No permite concluir</h3><p id="limitText"></p><a href="guia.html">Abrir la guía visual →</a></aside></section>
-<div class="lab-actions"><div><span>PASAPORTE DE CONTEXTO</span><b id="passport">PC–001–CALCULADO</b></div><button id="copyPassport" type="button">COPIAR SELLO</button><a href="archivo.html">PASAR AL DOSSIER ↗</a></div>
-</main><script src="assets/js/laboratorio.js"></script></body></html>
+  <header class="piece-nav">
+    <a class="brand" href="index.html" aria-label="Volver a la portada">M. El Margen</a>
+    <nav aria-label="Piezas"><a href="index.html">Portada</a><a href="laboratorio.html" aria-current="page">Laboratorio</a><a href="guia.html">Guía visual</a><a href="archivo.html">Dossier</a></nav>
+  </header>
+  <main>
+    <h1>Laboratorio de datos</h1>
+    <p>Caso WDI: uso de Internet en Cuba, 2023–2024.</p>
+
+    <form id="control-datos">
+      <fieldset>
+        <legend>Tipo de resultado</legend>
+        <label><input type="radio" name="vista" value="nivel" checked> Nivel</label>
+        <label><input type="radio" name="vista" value="cambio"> Cambio</label>
+      </fieldset>
+    </form>
+
+    <section aria-labelledby="resultado" aria-live="polite">
+      <h2 id="resultado">Resultado</h2>
+      <p id="valor" class="metric-value">69,2 % · 2023</p>
+      <p id="descripcion">Porcentaje de población que usó Internet en 2023.</p>
+    </section>
+
+    <section aria-labelledby="contexto">
+      <h2 id="contexto">Contexto del resultado</h2>
+      <dl>
+        <dt>Territorio</dt><dd>Cuba</dd>
+        <dt>Periodo</dt><dd>2023 y 2024</dd>
+        <dt>Unidad</dt><dd>Porcentaje de población</dd>
+        <dt>Indicador</dt><dd>IT.NET.USER.ZS</dd>
+        <dt>Fuente</dt><dd>Banco Mundial / World Development Indicators</dd>
+        <dt>Fuente original indicada</dt><dd>ITU</dd>
+        <dt>Límite</dt><dd>No mide calidad, precio, frecuencia diaria, distribución interna ni causalidad.</dd>
+      </dl>
+    </section>
+
+    <section aria-labelledby="separacion">
+      <h2 id="separacion">Lectura responsable</h2>
+      <p><strong>Dato observado/publicado:</strong> 69,2 % en 2023; 70,0 % en 2024.</p>
+      <p><strong>Cálculo:</strong> 70,0 − 69,2 = 0,8 puntos porcentuales.</p>
+      <p><strong>Interpretación:</strong> el valor de 2024 fue 0,8 puntos porcentuales mayor que el de 2023.</p>
+      <p><strong>Opinión editorial:</strong> comunicar con lenguaje preciso reduce interpretaciones incorrectas.</p>
+    </section>
+
+    <nav aria-label="Acciones y piezas relacionadas">
+      <a href="data/indicador-internet-cuba.csv" download="indicador-internet-cuba.csv">Descargar el CSV</a>
+      <a href="https://api.worldbank.org/v2/country/CUB/indicator/IT.NET.USER.ZS?date=2023:2024&format=json" target="_blank" rel="noopener">Consultar la fuente API</a>
+      <a href="guia.html">Abrir la guía visual</a>
+      <a href="archivo.html">Abrir el dossier</a>
+    </nav>
+  </main>
+  <script src="assets/js/laboratorio.js"></script>
+</body>
+</html>

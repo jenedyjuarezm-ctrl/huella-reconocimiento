@@ -52,6 +52,14 @@ function renderStep() {
   feedback.classList.remove("is-error", "is-success");
 }
 
+function markGuideComplete() {
+  try {
+    localStorage.setItem("sello_guia", "true");
+  } catch (error) {
+    // El caso se resuelve aunque el navegador no permita guardar el sello.
+  }
+}
+
 options.addEventListener("click", event => {
   const button = event.target.closest("button[data-correct]");
   if (!button || !options.contains(button)) return;
@@ -72,6 +80,7 @@ options.addEventListener("click", event => {
     progress.textContent = "CASO RESUELTO · 3 DE 3";
     options.replaceChildren();
     nextLink.hidden = false;
+    markGuideComplete();
     return;
   }
 

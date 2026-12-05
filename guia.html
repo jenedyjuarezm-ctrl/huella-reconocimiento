@@ -3,13 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
   <title>Árbol de la Duda — El Margen de lo Posible</title>
-  <link rel="stylesheet" href="assets/css/marginal.css">
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --green: #00ff41;
+      --cyan: #00e5ff;
+      --amber: #ffb000;
+      --red: #ff3333;
+      --font-mono: 'Share Tech Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--green);
+      font-family: var(--font-mono);
+      line-height: 1.6;
+      background-image: 
+          linear-gradient(rgba(0, 255, 65, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 255, 65, 0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+    /* Efecto de líneas de escaneo */
+    .scanlines {
+      position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+      background-size: 100% 4px; pointer-events: none; z-index: 9999; opacity: 0.5;
+    }
+    
+    /* Header */
+    header.top {
+      background: #111; border-bottom: 1px solid #333; padding: 15px 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .brand { color: #fff; text-decoration: none; font-family: 'Orbitron', sans-serif; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .brand b { color: var(--green); font-size: 1.5rem; text-shadow: 0 0 10px var(--green); }
+    nav a { color: var(--cyan); text-decoration: none; margin-left: 15px; font-size: 0.9rem; }
+    nav a:hover { text-shadow: 0 0 8px var(--cyan); }
+
+    /* Main Container */
+    main.guide-shell { max-width: 900px; margin: 40px auto; padding: 20px; }
+    
+    .kicker { color: var(--amber); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-family: 'Orbitron', sans-serif; color: #fff; margin-bottom: 10px; text-shadow: 0 0 5px var(--green); }
+    .lede { font-size: 1.2rem; color: var(--cyan); margin-bottom: 30px; }
+    h2 { color: var(--cyan); border-bottom: 1px dashed #333; padding-bottom: 10px; margin-top: 30px; margin-bottom: 15px; font-size: 1.2rem; }
+
+    /* Imagen del Árbol */
+    .poster { text-align: center; margin-bottom: 40px; background: #000; padding: 20px; border: 1px solid #333; box-shadow: 0 0 20px rgba(0, 229, 255, 0.1); }
+    .poster img { max-width: 100%; height: auto; border: 1px solid var(--cyan); box-shadow: 0 0 15px var(--cyan); }
+    .poster figcaption { margin-top: 15px; color: #888; font-size: 0.9rem; font-style: italic; }
+
+    /* Juego Interactivo */
+    .method-challenge { background: rgba(0, 229, 255, 0.05); border: 1px solid var(--cyan); padding: 20px; margin-bottom: 30px; }
+    .challenge-progress { color: var(--amber); font-weight: bold; margin-bottom: 15px; font-size: 0.9rem; }
+    #pregunta-guia { color: #fff; margin-bottom: 20px; font-size: 1.1rem; }
+    .challenge-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+    
+    .btn-hack {
+      background: transparent; color: var(--green); border: 1px solid var(--green);
+      padding: 12px 20px; font-family: var(--font-mono); cursor: pointer;
+      text-align: left; transition: all 0.3s; width: 100%;
+    }
+    .btn-hack:hover { background: rgba(0, 255, 65, 0.1); box-shadow: 0 0 10px var(--green); }
+    
+    .challenge-feedback { font-weight: bold; min-height: 24px; margin-bottom: 15px; }
+    .feedback-correct { color: var(--green); }
+    .feedback-error { color: var(--red); }
+
+    /* Botones de Acción */
+    .actions { display: flex; gap: 15px; margin-top: 40px; flex-wrap: wrap; }
+    .button {
+      background: transparent; color: var(--green); border: 1px solid var(--green);
+      padding: 10px 20px; font-family: var(--font-mono); cursor: pointer;
+      text-transform: uppercase; transition: all 0.3s; text-decoration: none; display: inline-block;
+    }
+    .button:hover { background: var(--green); color: var(--bg); box-shadow: 0 0 15px var(--green); }
+
+    /* Lista de Preguntas */
+    .guide-text ol { list-style: none; padding-left: 0; counter-reset: custom-counter; }
+    .guide-text li { 
+      color: #ccc; margin-bottom: 15px; padding-left: 30px; position: relative; 
+      counter-increment: custom-counter;
+    }
+    .guide-text li::before { 
+      content: "0" counter(custom-counter); 
+      position: absolute; left: 0; top: 0; color: var(--cyan); font-weight: bold; 
+    }
+    .guide-text strong { color: #fff; display: block; margin-bottom: 5px; }
+
+    .source { font-size: 0.8rem; color: #666; margin-top: 40px; border-top: 1px dashed #333; padding-top: 15px; }
+    footer { text-align: center; margin-top: 50px; padding: 20px; border-top: 1px solid #333; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    footer a { color: var(--amber); text-decoration: none; font-size: 0.9rem; }
+    footer a:hover { text-shadow: 0 0 8px var(--amber); }
+  </style>
 </head>
 <body>
   <div class="scanlines" aria-hidden="true"></div>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="skip-link" href="#contenido" style="position:absolute; left:-9999px;">Saltar al contenido</a>
 
   <header class="top">
     <a class="brand" href="index.html" aria-label="Ir a la portada">
@@ -25,7 +117,7 @@
 
   <main id="contenido" class="guide-shell">
     <p class="kicker">PIEZA 02 / INFOGRAFÍA</p>
-    <h1>El Árbol de la Duda</h1>
+    <h1>> EL ÁRBOL DE LA DUDA</h1>
     <p class="lede">Cinco preguntas antes de interpretar una cifra.</p>
 
     <figure class="poster">
@@ -40,21 +132,23 @@
     </figure>
 
     <section class="method-challenge" aria-labelledby="interrogatorio-title">
-      <h2 id="interrogatorio-title">&gt; Interrogatorio metodológico</h2>
+      <h2 id="interrogatorio-title">> Interrogatorio metodológico</h2>
       <p>Resuelve los tres pasos eligiendo la opción mejor respaldada. Un error no te penaliza: podrás intentarlo de nuevo.</p>
+      
       <p class="challenge-progress" id="progreso-guia">PASO 1 DE 3</p>
       <h3 id="pregunta-guia" tabindex="-1">Tienes un titular que dice «El 70 % de la población de Cuba usó Internet». ¿Cuál es tu primer paso como auditor?</h3>
+      
       <div id="opciones-guia" class="challenge-options" role="group" aria-labelledby="pregunta-guia">
-        <button class="btn-hack" type="button" data-correct="false">A. Creerlo porque el número suena específico.</button>
-        <button class="btn-hack" type="button" data-correct="true">B. Buscar la fuente original y comprobar qué mide, para quién y en qué año.</button>
-        <button class="btn-hack" type="button" data-correct="false">C. Compartirlo para que otras personas decidan si parece correcto.</button>
+        <!-- Las opciones se inyectan con JS -->
       </div>
+      
       <p id="feedback-guia" class="challenge-feedback" role="status" aria-live="polite"></p>
-      <a id="guia-next" class="button" href="archivo.html" hidden>Continuar al expediente</a>
+      
+      <a id="guia-next" class="button" href="archivo.html" hidden>Continuar al expediente >></a>
     </section>
 
     <section class="guide-text" aria-labelledby="preguntas">
-      <h2 id="preguntas">Las cinco preguntas</h2>
+      <h2 id="preguntas">> Las cinco preguntas</h2>
       <ol>
         <li>
           <strong>¿Qué mide exactamente?</strong>
@@ -80,31 +174,108 @@
     </section>
 
     <section class="actions" aria-label="Acciones de la infografía">
-      <a
-        class="button"
-        href="assets/img/arbol-contexto.svg"
-        download="arbol-de-la-duda.svg"
-      >
-        Descargar SVG
-      </a>
-      <button class="button" type="button" onclick="window.print()">
-        Imprimir o guardar como PDF
-      </button>
+      <a class="button" href="assets/img/arbol-contexto.svg" download="arbol-de-la-duda.svg">Descargar SVG</a>
+      <button class="button" type="button" onclick="window.print()">Imprimir / PDF</button>
     </section>
 
     <p class="source">
-      Ejemplo: Banco Mundial / World Development Indicators,
-      indicador IT.NET.USER.ZS, Cuba.
+      Ejemplo: Banco Mundial / World Development Indicators, indicador IT.NET.USER.ZS, Cuba.
       Fuente original indicada: Unión Internacional de Telecomunicaciones.
       Los valores del proyecto son una instantánea de trabajo pendiente de verificación.
     </p>
   </main>
 
   <footer>
-    <a href="laboratorio.html">Abrir laboratorio</a>
-    <a href="archivo.html">Abrir expediente</a>
-    <a href="index.html">Volver a la portada</a>
+    <a href="laboratorio.html">[ Abrir laboratorio ]</a>
+    <a href="archivo.html">[ Abrir expediente ]</a>
+    <a href="index.html">[ Volver a la portada ]</a>
   </footer>
-  <script src="assets/js/guia.js" defer></script>
+
+  <!-- Lógica del Juego Metodológico -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pasos = [
+        {
+          pregunta: "Tienes un titular que dice «El 70 % de la población de Cuba usó Internet». ¿Cuál es tu primer paso como auditor?",
+          opciones: [
+            { texto: "A. Creerlo porque el número suena específico.", correcta: false },
+            { texto: "B. Buscar la fuente original y comprobar qué mide, para quién y en qué año.", correcta: true },
+            { texto: "C. Compartirlo para que otras personas decidan si parece correcto.", correcta: false }
+          ]
+        },
+        {
+          pregunta: "Encuentras la fuente original y dice: «Individuos que usaron Internet en los últimos 3 meses». ¿Qué haces?",
+          opciones: [
+            { texto: "A. Asumir que toda la población tiene conexión diaria en su casa.", correcta: false },
+            { texto: "B. Entender que mide 'uso reciente', no acceso constante ni calidad de conexión.", correcta: true }
+          ]
+        },
+        {
+          pregunta: "La muestra excluye zonas rurales. ¿Cuál es la conclusión correcta?",
+          opciones: [
+            { texto: "A. El dato aplica para todo el país por igual.", correcta: false },
+            { texto: "B. No puedes generalizar para toda la población; falta información clave.", correcta: true }
+          ]
+        }
+      ];
+
+      let pasoActual = 0;
+      const progresoEl = document.getElementById('progreso-guia');
+      const preguntaEl = document.getElementById('pregunta-guia');
+      const opcionesEl = document.getElementById('opciones-guia');
+      const feedbackEl = document.getElementById('feedback-guia');
+      const nextBtn = document.getElementById('guia-next');
+
+      function renderPaso() {
+        const paso = pasos[pasoActual];
+        progresoEl.textContent = `PASO ${pasoActual + 1} DE ${pasos.length}`;
+        preguntaEl.textContent = paso.pregunta;
+        feedbackEl.textContent = '';
+        feedbackEl.className = 'challenge-feedback';
+        opcionesEl.innerHTML = '';
+
+        paso.opciones.forEach(op => {
+          const btn = document.createElement('button');
+          btn.className = 'btn-hack';
+          btn.textContent = op.texto;
+          btn.onclick = () => evaluar(op.correcta);
+          opcionesEl.appendChild(btn);
+        });
+      }
+
+      function evaluar(esCorrecta) {
+        if (esCorrecta) {
+          feedbackEl.textContent = "> CORRECTO. Avanzando...";
+          feedbackEl.className = 'challenge-feedback feedback-correct';
+          
+          setTimeout(() => {
+            pasoActual++;
+            if (pasoActual < pasos.length) {
+              renderPaso();
+            } else {
+              // Fin del juego
+              progresoEl.textContent = "AUDITORÍA COMPLETADA";
+              preguntaEl.textContent = "Has demostrado un pensamiento crítico excepcional.";
+              opcionesEl.innerHTML = '';
+              feedbackEl.textContent = "> Sello de Guía obtenido.";
+              feedbackEl.className = 'challenge-feedback feedback-correct';
+              
+              // Guardar sello para el metajuego
+              localStorage.setItem('sello_guia', 'true');
+              
+              // Mostrar botón de continuar
+              nextBtn.hidden = false;
+            }
+          }, 1000);
+        } else {
+          feedbackEl.textContent = "> ERROR DE AUDITORÍA. Has caído en un sesgo. Intenta de nuevo.";
+          feedbackEl.className = 'challenge-feedback feedback-error';
+        }
+      }
+
+      // Iniciar el juego
+      renderPaso();
+    });
+  </script>
 </body>
 </html>

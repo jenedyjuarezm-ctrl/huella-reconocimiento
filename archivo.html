@@ -108,6 +108,13 @@
         Descargar CSV
       </a>
     </nav>
+
+    <section id="zona-secreta" style="display: none; border: 2px dashed var(--terminal-green); padding: 30px; text-align: center; margin-top: 40px;" aria-live="polite">
+      <h2 style="color: var(--terminal-green);">&gt; ACCESO CONCEDIDO AL NIVEL 2</h2>
+      <p>Has demostrado que no te dejas llevar por la primera cifra. Has auditado la fuente, has comprendido los límites de la muestra y has ajustado los supuestos.</p>
+      <p style="font-size: 1.2em; font-weight: bold; color: #fff;">Eres oficialmente un Auditor de Datos.</p>
+      <p style="font-size: 0.8em; color: #666;">(Este mensaje solo lo ven quienes han completado el recorrido interactivo).</p>
+    </section>
   </main>
 
   <footer>
@@ -115,5 +122,19 @@
   </footer>
 
   <script src="assets/js/archivo.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const selloLab = localStorage.getItem('sello_laboratorio');
+        const selloGuia = localStorage.getItem('sello_guia');
+
+        if (selloLab === 'true' && selloGuia === 'true') {
+          document.getElementById('zona-secreta').style.display = 'block';
+        }
+      } catch (error) {
+        // El mensaje permanece oculto si el navegador no permite acceder a localStorage.
+      }
+    });
+  </script>
 </body>
 </html>

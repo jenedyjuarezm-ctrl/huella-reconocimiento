@@ -1,131 +1,172 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08111e">
-  <meta name="description" content="Un universo transmedia para explorar qué dice y qué no dice una cifra pública sobre Internet en Cuba.">
-  <title>El Margen de lo Posible</title>
-  <link rel="stylesheet" href="assets/css/marginal.css">
-  <style>
-    .plataformas-nav {
-      position: fixed;
-      z-index: 10;
-      right: 1rem;
-      bottom: 1rem;
-      left: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 0.75rem;
-      border: 1px solid var(--terminal-green, #78ffb7);
-      background: rgba(8, 17, 30, 0.96);
-      box-shadow: 0 0 1.25rem rgba(0, 0, 0, 0.45);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Margen de lo Posible | Terminal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --green: #00ff41;
+            --cyan: #00e5ff;
+            --amber: #ffb000;
+            --red: #ff3333;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background-color: var(--bg);
+            color: var(--green);
+            font-family: 'Share Tech Mono', monospace;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: 
+                linear-gradient(rgba(0, 255, 65, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 65, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
 
-    .plataformas-nav .btn-hack {
-      text-decoration: none;
-    }
+        /* Efecto de líneas de escaneo */
+        .scanlines {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.6;
+        }
 
-    @media (max-width: 600px) {
-      .plataformas-nav {
-        right: 0.5rem;
-        bottom: 0.5rem;
-        left: 0.5rem;
-        gap: 0.5rem;
-      }
+        .container {
+            text-align: center;
+            z-index: 10;
+            max-width: 800px;
+            padding: 20px;
+        }
 
-      .plataformas-nav .btn-hack {
-        flex: 1 1 40%;
-        text-align: center;
-      }
+        .kicker {
+            font-size: 1rem;
+            color: var(--cyan);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
 
-      body.portal {
-        padding-bottom: 8rem;
-      }
-    }
-  </style>
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 0 0 10px var(--green), 0 0 20px var(--green);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            min-height: 50px;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2rem;
+            background-color: var(--green);
+            animation: blink 1s step-end infinite;
+            vertical-align: bottom;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* Grid de Botones */
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn-hack {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(0, 255, 65, 0.05);
+            color: var(--green);
+            border: 1px solid var(--green);
+            padding: 15px 20px;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-hack::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.3), transparent);
+            transition: all 0.5s;
+        }
+
+        .btn-hack:hover::before { left: 100%; }
+        .btn-hack:hover {
+            background: rgba(0, 255, 65, 0.15);
+            box-shadow: 0 0 15px var(--green);
+            transform: translateY(-2px);
+        }
+
+        /* Variantes de color */
+        .btn-cyan { color: var(--cyan); border-color: var(--cyan); background: rgba(0, 229, 255, 0.05); }
+        .btn-cyan:hover { background: rgba(0, 229, 255, 0.15); box-shadow: 0 0 15px var(--cyan); }
+        .btn-amber { color: var(--amber); border-color: var(--amber); background: rgba(255, 176, 0, 0.05); }
+        .btn-amber:hover { background: rgba(255, 176, 0, 0.15); box-shadow: 0 0 15px var(--amber); }
+
+        @media (max-width: 600px) {
+            .actions-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
 </head>
-<body class="portal">
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="top">
-    <a class="brand" href="index.html" aria-label="El Margen de lo Posible, inicio"><b>M.</b><span>EL MARGEN<br><small>DE LO POSIBLE</small></span></a>
-    <span class="edition">PRODUCTO COMUNICATIVO TRANSMEDIA</span>
-  </header>
-  <main id="contenido">
-    <section class="hero" aria-labelledby="titulo-principal">
-      <p class="kicker">ANTES DE INTERPRETAR UNA CIFRA</p>
-      <h1 id="titulo-principal">No siempre falta la verdad.<br><em>A veces falta el contexto.</em></h1>
-      <p class="lede">Un universo narrativo para distinguir dato, cálculo, interpretación y límite en una cifra pública sobre el uso de Internet en Cuba.</p>
-      <p>Una misma pregunta abre distintas ventanas. Elige la que te resulte más útil; no hay un orden obligatorio.</p>
-    </section>
+<body>
+    <div class="scanlines"></div>
+    
+    <div class="container">
+        <div class="kicker">> Sistema de Auditoría de Datos v2.0</div>
+        <h1>EL MARGEN DE LO POSIBLE</h1>
+        
+        <div class="subtitle">
+            <span id="typewriter"></span><span class="cursor"></span>
+        </div>
 
-    <section class="ecosystem" aria-labelledby="mapa-piezas">
-      <h2 id="mapa-piezas">Seis ventanas, una pregunta común</h2>
-      <article class="piece-card"><p class="piece-num">01 / EXPLORAR · LABORATORIO WEB</p><h3><a href="laboratorio.html">Revisar la cifra</a></h3><p>Cambia entre nivel y diferencia, consulta metadatos y descarga el CSV para seguir la pista de los valores.</p><a class="button" href="laboratorio.html">Abrir laboratorio 🧪</a></article>
-      <article class="piece-card"><p class="piece-num">02 / DIFUNDIR · INFOGRAFÍA</p><h3><a href="guia.html">Preguntar con contexto</a></h3><p>Llévate cinco preguntas reutilizables en una pieza visual independiente e imprimible.</p><a class="button" href="guia.html">Abrir Árbol de la Duda 🗎</a></article>
-      <article class="piece-card"><p class="piece-num">03 / PROFUNDIZAR · EXPEDIENTE</p><h3><a href="archivo.html">Analizar una afirmación</a></h3><p>Resuelve un caso y separa dato publicado, operación, interpretación, opinión y límite.</p><a class="button" href="archivo.html">Abrir expediente 🗂</a></article>
-      <article class="piece-card"><p class="piece-num">04 / ESCUCHAR · MICROAUDIO</p><h3><a href="audio.html">Una cifra no cuenta todo</a></h3><p>Escucha una explicación breve o léela completa en su transcripción.</p><a class="button" href="audio.html">Abrir microaudio 🎧</a></article>
-      <article class="piece-card"><p class="piece-num">05 / PARTICIPAR · TALLER</p><h3><a href="actividad.html">Poner a prueba una frase</a></h3><p>En grupo, clasifica afirmaciones, plantea una pregunta y comparte una conclusión prudente.</p><a class="button" href="actividad.html">Iniciar actividad ◜</a></article>
-      <article class="piece-card"><p class="piece-num">06 / COMPARTIR · SERIE SOCIAL</p><h3><a href="redes.html">Abrir una conversación</a></h3><p>Publicaciones autónomas listas para copiar, compartir y enlazar con otras piezas.</p><a class="button" href="redes.html">Ver publicaciones ↗</a></article>
-      <article class="piece-card"><p class="piece-num">LECTURA AMPLIADA · BITÁCORA</p><h3><a href="bitacora.html">Seguir la pista del contexto</a></h3><p>Una perspectiva editorial que conecta la cifra con las preguntas que el indicador deja abiertas.</p><a class="button" href="bitacora.html">Leer bitácora ◈</a></article>
-    </section>
+        <div class="actions-grid">
+            <a href="laboratorio.html" class="btn-hack">🧪 Ir al Laboratorio Web</a>
+            <a href="#" target="_blank" class="btn-cyan btn-hack">🐦 Leer el Hilo en X</a>
+            <a href="#" target="_blank" class="btn-hack">🎧 Escuchar el Microaudio</a>
+            <a href="archivo.html" class="btn-amber btn-hack">📂 Abrir Expediente Clínico</a>
+        </div>
+    </div>
 
-    <section class="guide-text transmedia-map" aria-labelledby="principios">
-      <h2 id="principios">Cómo se conectan las piezas</h2>
-      <dl>
-        <dt>Continuidad</dt><dd>Una sola base factual y una misma pregunta: qué permite afirmar el indicador.</dd>
-        <dt>Multiplicidad</dt><dd>Cada formato ofrece otra entrada —explorar, escuchar, mirar, leer o conversar— sin crear versiones incompatibles del dato.</dd>
-        <dt>Serialidad</dt><dd>Las piezas distribuyen partes complementarias de la explicación; puedes entrar por cualquiera y continuar por los enlaces sugeridos.</dd>
-        <dt>Inmersión y extracción</dt><dd>Explora el caso en la web o llévate el SVG, el CSV y las preguntas del taller a otros espacios.</dd>
-        <dt>Subjetividad</dt><dd>La bitácora explicita una mirada editorial y el expediente separa opinión de evidencia.</dd>
-        <dt>Participación</dt><dd>El taller invita a formular preguntas propias. No recopila respuestas ni habla en nombre de participantes.</dd>
-        <dt>Difusión y profundización</dt><dd>La infografía y las tarjetas facilitan circular la pregunta; el laboratorio y el expediente permiten examinarla con más detalle.</dd>
-      </dl>
-    </section>
-
-    <section class="notice" aria-labelledby="estado-evidencia">
-      <h2 id="estado-evidencia">Estado de la evidencia</h2>
-      <p>69,2 % para 2023 y 70,0 % para 2024 forman la <strong>instantánea de trabajo</strong>. La diferencia calculada es <strong>+0,8 puntos porcentuales</strong>, no +0,8 % de crecimiento.</p>
-      <p>Ambos valores deben verificarse directamente contra la API oficial antes de presentarse como confirmados. <a href="FUENTES.md">Consultar el registro de fuentes</a>.</p>
-    </section>
-
-    <section id="desafio-externo" class="notice" aria-labelledby="titulo-desafio">
-      <h2 id="titulo-desafio">Desafío de escucha</h2>
-      <p>¿Has escuchado el audio externo? Introduce la palabra clave:</p>
-      <form id="formulario-sello">
-        <label for="input-palabra">Palabra clave</label>
-        <input type="text" id="input-palabra" autocomplete="off" required>
-        <button class="btn-hack" type="submit">Validar</button>
-      </form>
-      <p id="resultado-sello" role="status" aria-live="polite"></p>
-    </section>
-  </main>
-
-  <nav class="plataformas-nav" aria-label="Navegación a piezas y plataformas">
-    <a href="laboratorio.html" class="btn-hack">🧪 Ir al Laboratorio Web</a>
-    <a href="https://twitter.com/tu_cuenta/status/123456789" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #1DA1F2; color: #1DA1F2;">🐦 Leer el Hilo en X</a>
-    <a href="https://open.spotify.com/episode/tu_id_de_audio" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #1DB954; color: #1DB954;">🎧 Escuchar el Microaudio</a>
-    <a href="https://notion.so/tu_documento_publico" target="_blank" rel="noopener noreferrer" class="btn-hack" style="border-color: #ffb000; color: #ffb000;">📂 Abrir Expediente Clínico (PDF)</a>
-  </nav>
-
-  <footer><span>EL MARGEN DE LO POSIBLE</span><span>Dato · cálculo · interpretación · límite</span></footer>
-  <script>
-    document.getElementById('formulario-sello').addEventListener('submit', function (event) {
-      event.preventDefault();
-      const palabra = document.getElementById('input-palabra').value.trim().toUpperCase();
-      const resultado = document.getElementById('resultado-sello');
-
-      if (palabra === 'SESGO') {
-        resultado.textContent = '> SELLO 2 OBTENIDO: Has cruzado de plataforma con éxito.';
-        resultado.style.color = 'var(--terminal-green)';
-        localStorage.setItem('sello_audio', 'true');
-      } else {
-        resultado.textContent = '> ERROR. Palabra incorrecta.';
-        resultado.style.color = 'var(--terminal-red)';
-      }
-    });
-  </script>
+    <script>
+        // Efecto Máquina de Escribir
+        const text = "Un universo narrativo para distinguir dato, cálculo, interpretación y límite en una cifra pública sobre el uso de Internet en Cuba.";
+        let i = 0;
+        function typeWriter() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeWriter, 40);
+            }
+        }
+        setTimeout(typeWriter, 500);
+    </script>
 </body>
 </html>

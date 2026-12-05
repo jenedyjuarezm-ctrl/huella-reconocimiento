@@ -64,12 +64,12 @@
     <section class="ecosystem" aria-labelledby="mapa-piezas">
       <h2 id="mapa-piezas">Seis ventanas, una pregunta común</h2>
       <article class="piece-card"><p class="piece-num">01 / EXPLORAR · LABORATORIO WEB</p><h3><a href="laboratorio.html">Revisar la cifra</a></h3><p>Cambia entre nivel y diferencia, consulta metadatos y descarga el CSV para seguir la pista de los valores.</p><a class="button" href="laboratorio.html">Abrir laboratorio 🧪</a></article>
-      <article class="piece-card"><p class="piece-num">02 / DIFUNDIR · INFOGRAFÍA</p><h3><a href="guia.html">Preguntar con contexto</a></h3><p>Llévate cinco preguntas reutilizables en una pieza visual independiente e imprimible.</p><a class="button" href="guia.html">Abrir Árbol de la Duda 🔎</a></article>
-      <article class="piece-card"><p class="piece-num">03 / PROFUNDIZAR · EXPEDIENTE</p><h3><a href="archivo.html">Analizar una afirmación</a></h3><p>Resuelve un caso y separa dato publicado, operación, interpretación, opinión y límite.</p><a class="button" href="archivo.html">Abrir expediente 📂</a></article>
+      <article class="piece-card"><p class="piece-num">02 / DIFUNDIR · INFOGRAFÍA</p><h3><a href="guia.html">Preguntar con contexto</a></h3><p>Llévate cinco preguntas reutilizables en una pieza visual independiente e imprimible.</p><a class="button" href="guia.html">Abrir Árbol de la Duda 🗎</a></article>
+      <article class="piece-card"><p class="piece-num">03 / PROFUNDIZAR · EXPEDIENTE</p><h3><a href="archivo.html">Analizar una afirmación</a></h3><p>Resuelve un caso y separa dato publicado, operación, interpretación, opinión y límite.</p><a class="button" href="archivo.html">Abrir expediente 🗂</a></article>
       <article class="piece-card"><p class="piece-num">04 / ESCUCHAR · MICROAUDIO</p><h3><a href="audio.html">Una cifra no cuenta todo</a></h3><p>Escucha una explicación breve o léela completa en su transcripción.</p><a class="button" href="audio.html">Abrir microaudio 🎧</a></article>
-      <article class="piece-card"><p class="piece-num">05 / PARTICIPAR · TALLER</p><h3><a href="actividad.html">Poner a prueba una frase</a></h3><p>En grupo, clasifica afirmaciones, plantea una pregunta y comparte una conclusión prudente.</p><a class="button" href="actividad.html">Iniciar actividad ✍️</a></article>
+      <article class="piece-card"><p class="piece-num">05 / PARTICIPAR · TALLER</p><h3><a href="actividad.html">Poner a prueba una frase</a></h3><p>En grupo, clasifica afirmaciones, plantea una pregunta y comparte una conclusión prudente.</p><a class="button" href="actividad.html">Iniciar actividad ◜</a></article>
       <article class="piece-card"><p class="piece-num">06 / COMPARTIR · SERIE SOCIAL</p><h3><a href="redes.html">Abrir una conversación</a></h3><p>Publicaciones autónomas listas para copiar, compartir y enlazar con otras piezas.</p><a class="button" href="redes.html">Ver publicaciones ↗</a></article>
-      <article class="piece-card"><p class="piece-num">LECTURA AMPLIADA · BITÁCORA</p><h3><a href="bitacora.html">Seguir la pista del contexto</a></h3><p>Una perspectiva editorial que conecta la cifra con las preguntas que el indicador deja abiertas.</p><a class="button" href="bitacora.html">Leer bitácora ✎</a></article>
+      <article class="piece-card"><p class="piece-num">LECTURA AMPLIADA · BITÁCORA</p><h3><a href="bitacora.html">Seguir la pista del contexto</a></h3><p>Una perspectiva editorial que conecta la cifra con las preguntas que el indicador deja abiertas.</p><a class="button" href="bitacora.html">Leer bitácora ◈</a></article>
     </section>
 
     <section class="guide-text transmedia-map" aria-labelledby="principios">
@@ -90,6 +90,17 @@
       <p>69,2 % para 2023 y 70,0 % para 2024 forman la <strong>instantánea de trabajo</strong>. La diferencia calculada es <strong>+0,8 puntos porcentuales</strong>, no +0,8 % de crecimiento.</p>
       <p>Ambos valores deben verificarse directamente contra la API oficial antes de presentarse como confirmados. <a href="FUENTES.md">Consultar el registro de fuentes</a>.</p>
     </section>
+
+    <section id="desafio-externo" class="notice" aria-labelledby="titulo-desafio">
+      <h2 id="titulo-desafio">Desafío de escucha</h2>
+      <p>¿Has escuchado el audio externo? Introduce la palabra clave:</p>
+      <form id="formulario-sello">
+        <label for="input-palabra">Palabra clave</label>
+        <input type="text" id="input-palabra" autocomplete="off" required>
+        <button class="btn-hack" type="submit">Validar</button>
+      </form>
+      <p id="resultado-sello" role="status" aria-live="polite"></p>
+    </section>
   </main>
 
   <nav class="plataformas-nav" aria-label="Navegación a piezas y plataformas">
@@ -100,5 +111,21 @@
   </nav>
 
   <footer><span>EL MARGEN DE LO POSIBLE</span><span>Dato · cálculo · interpretación · límite</span></footer>
+  <script>
+    document.getElementById('formulario-sello').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const palabra = document.getElementById('input-palabra').value.trim().toUpperCase();
+      const resultado = document.getElementById('resultado-sello');
+
+      if (palabra === 'SESGO') {
+        resultado.textContent = '> SELLO 2 OBTENIDO: Has cruzado de plataforma con éxito.';
+        resultado.style.color = 'var(--terminal-green)';
+        localStorage.setItem('sello_audio', 'true');
+      } else {
+        resultado.textContent = '> ERROR. Palabra incorrecta.';
+        resultado.style.color = 'var(--terminal-red)';
+      }
+    });
+  </script>
 </body>
 </html>

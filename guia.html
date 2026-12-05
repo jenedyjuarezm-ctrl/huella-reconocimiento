@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="assets/css/marginal.css">
 </head>
 <body>
+  <div class="scanlines" aria-hidden="true"></div>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="top">
@@ -37,6 +38,20 @@
         afirmaciones como verdaderas o falsas.
       </figcaption>
     </figure>
+
+    <section class="method-challenge" aria-labelledby="interrogatorio-title">
+      <h2 id="interrogatorio-title">&gt; Interrogatorio metodológico</h2>
+      <p>Resuelve los tres pasos eligiendo la opción mejor respaldada. Un error no te penaliza: podrás intentarlo de nuevo.</p>
+      <p class="challenge-progress" id="progreso-guia">PASO 1 DE 3</p>
+      <h3 id="pregunta-guia" tabindex="-1">Tienes un titular que dice «El 70 % de la población de Cuba usó Internet». ¿Cuál es tu primer paso como auditor?</h3>
+      <div id="opciones-guia" class="challenge-options" role="group" aria-labelledby="pregunta-guia">
+        <button class="btn-hack" type="button" data-correct="false">A. Creerlo porque el número suena específico.</button>
+        <button class="btn-hack" type="button" data-correct="true">B. Buscar la fuente original y comprobar qué mide, para quién y en qué año.</button>
+        <button class="btn-hack" type="button" data-correct="false">C. Compartirlo para que otras personas decidan si parece correcto.</button>
+      </div>
+      <p id="feedback-guia" class="challenge-feedback" role="status" aria-live="polite"></p>
+      <a id="guia-next" class="button" href="archivo.html" hidden>Continuar al expediente</a>
+    </section>
 
     <section class="guide-text" aria-labelledby="preguntas">
       <h2 id="preguntas">Las cinco preguntas</h2>
@@ -90,5 +105,6 @@
     <a href="archivo.html">Abrir expediente</a>
     <a href="index.html">Volver a la portada</a>
   </footer>
+  <script src="assets/js/guia.js" defer></script>
 </body>
 </html>
